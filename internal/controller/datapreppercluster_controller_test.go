@@ -109,5 +109,32 @@ var _ = Describe("DataPrepperCluster Controller", func() {
 			Expect(k8sClient.Get(ctx, cmKey, cm)).To(Succeed())
 			Expect(cm.Data).To(HaveKey("pipelines.yaml"))
 		})
+
+		It("propagates spec.podAnnotations to the pod template", func() {
+			reconciler := &DataPrepperClusterReconciler{
+				Client: k8sClient,
+				Scheme: k8sClient.Scheme(),
+			}
+			_, err := reconciler.Reconcile(ctx, reconcile.Request{NamespacedName: typeNamespacedName})
+			Expect(err).NotTo(HaveOccurred())
+
+			By("setting podAnnotations on an existing cluster")
+			cluster := &dataprepperv1alpha1.DataPrepperCluster{}
+			Expect(k8sClient.Get(ctx, typeNamespacedName, cluster)).To(Succeed())
+			cluster.Spec.PodAnnotations = map[string]string{
+				"example.com/reload":     "assets",
+				peerConfigHashAnnotation: "user-value",
+			}
+			Expect(k8sClient.Update(ctx, cluster)).To(Succeed())
+
+			_, err = reconciler.Reconcile(ctx, reconcile.Request{NamespacedName: typeNamespacedName})
+			Expect(err).NotTo(HaveOccurred())
+
+			By("verifying the annotation reached the pod template and the operator-managed one won")
+			deploy := &appsv1.Deployment{}
+			Expect(k8sClient.Get(ctx, typeNamespacedName, deploy)).To(Succeed())
+			Expect(deploy.Spec.Template.Annotations).To(HaveKeyWithValue("example.com/reload", "assets"))
+			Expect(deploy.Spec.Template.Annotations[peerConfigHashAnnotation]).NotTo(Equal("user-value"))
+		})
 	})
 })

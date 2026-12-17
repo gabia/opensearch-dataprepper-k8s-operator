@@ -22,10 +22,11 @@ the fields that differ:
 - `logs-prepper`: bumps replicas to 2 and overrides resources to ask for
   more memory
 
-Cluster fields override Class values where they overlap. Pod-level fields
-(nodeSelector, tolerations, podLabels, podAnnotations) currently come
-from the Class only. Operator-managed pod labels (`app=<cluster>`)
-always win.
+Cluster fields override Class values where they overlap. `podAnnotations`
+from the Class and the Cluster are merged, and the Cluster wins on key
+collision. Other pod-level fields (nodeSelector, tolerations, podLabels)
+currently come from the Class only. Operator-managed pod labels
+(`app=<cluster>`) and annotations always win.
 
 ## Apply
 

@@ -77,6 +77,12 @@ type DataPrepperClusterSpec struct {
 	// +optional
 	EnvFrom []corev1.EnvFromSource `json:"envFrom,omitempty"`
 
+	// podAnnotations are merged into the annotations of every pod generated for
+	// this cluster. They override podAnnotations from the referenced
+	// DataPrepperClass on key collision. Operator-managed annotations win.
+	// +optional
+	PodAnnotations map[string]string `json:"podAnnotations,omitempty"`
+
 	// metrics configures observability for the cluster.
 	// +optional
 	Metrics *MetricsSpec `json:"metrics,omitempty"`
