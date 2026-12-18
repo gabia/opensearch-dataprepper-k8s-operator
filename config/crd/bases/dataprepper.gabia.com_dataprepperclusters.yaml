@@ -2176,6 +2176,14 @@ spec:
                       cluster; when absent, this field is silently ignored.
                     type: boolean
                 type: object
+              podAnnotations:
+                additionalProperties:
+                  type: string
+                description: |-
+                  podAnnotations are merged into the annotations of every pod generated for
+                  this cluster. They override podAnnotations from the referenced
+                  DataPrepperClass on key collision. Operator-managed annotations win.
+                type: object
               replicas:
                 default: 1
                 description: replicas is the desired number of DataPrepper instances.

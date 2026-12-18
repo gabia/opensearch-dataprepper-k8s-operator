@@ -220,6 +220,7 @@ func (r *DataPrepperClusterReconciler) resolveConfig(ctx context.Context, cluste
 		cfg.PodLabels = class.Spec.PodLabels
 		cfg.PodAnnotations = class.Spec.PodAnnotations
 	}
+	cfg.PodAnnotations = mergeStringMap(cfg.PodAnnotations, cluster.Spec.PodAnnotations)
 	if cfg.Image == "" {
 		return nil, fmt.Errorf("either spec.image or spec.classRef must be set")
 	}
