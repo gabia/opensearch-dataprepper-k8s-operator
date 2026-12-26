@@ -123,7 +123,7 @@ Auto peer-config (when needed)           |
 
 ### Prerequisites
 
-- Go 1.25+
+- Go 1.26.7+ (for building from source)
 - Docker (or any OCI image builder)
 - kubectl 1.20+
 - A Kubernetes 1.20+ cluster (the e2e tests target [kind](https://kind.sigs.k8s.io/))
