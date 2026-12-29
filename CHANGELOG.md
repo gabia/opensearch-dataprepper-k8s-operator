@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/gabia/opensearch-dataprepper-k8s-operator/compare/v1.1.0...v1.2.0) (2026-12-29)
+
+
+### Features
+
+* **cluster:** provide a default Data Prepper image ([eccc826](https://github.com/gabia/opensearch-dataprepper-k8s-operator/commit/eccc826ec7fd7e28e476e2267ee06a1b67cc9ac9))
+
 ## [1.1.0](https://github.com/gabia/opensearch-dataprepper-k8s-operator/compare/v1.0.2...v1.1.0) (2026-12-18)
 
 
