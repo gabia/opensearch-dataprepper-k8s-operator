@@ -19,6 +19,7 @@ package controller
 import (
 	"context"
 	"crypto/sha256"
+	_ "embed"
 	"encoding/hex"
 	"fmt"
 
@@ -34,12 +35,24 @@ import (
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/apimachinery/pkg/types"
 	"k8s.io/apimachinery/pkg/util/intstr"
+	utilruntime "k8s.io/apimachinery/pkg/util/runtime"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	logf "sigs.k8s.io/controller-runtime/pkg/log"
+	"sigs.k8s.io/yaml"
 
 	dataprepperv1alpha1 "github.com/gabia/opensearch-dataprepper-k8s-operator/api/v1alpha1"
 )
+
+var (
+	//go:embed default-class.yaml
+	defaultClassYAML []byte
+	defaultClass     dataprepperv1alpha1.DataPrepperClass
+)
+
+func init() {
+	utilruntime.Must(yaml.Unmarshal(defaultClassYAML, &defaultClass))
+}
 
 // resolvedConfig is the effective configuration after merging DataPrepperClass defaults
 // with DataPrepperCluster overrides.
@@ -219,10 +232,12 @@ func (r *DataPrepperClusterReconciler) resolveConfig(ctx context.Context, cluste
 		cfg.Tolerations = class.Spec.Tolerations
 		cfg.PodLabels = class.Spec.PodLabels
 		cfg.PodAnnotations = class.Spec.PodAnnotations
+	} else if cfg.Image == "" {
+		cfg.Image = defaultClass.Spec.Image
 	}
 	cfg.PodAnnotations = mergeStringMap(cfg.PodAnnotations, cluster.Spec.PodAnnotations)
 	if cfg.Image == "" {
-		return nil, fmt.Errorf("either spec.image or spec.classRef must be set")
+		return nil, fmt.Errorf("could not resolve a Data Prepper image")
 	}
 	return cfg, nil
 }

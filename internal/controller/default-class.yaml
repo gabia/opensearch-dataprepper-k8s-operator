@@ -1,0 +1,7 @@
+# The operator embeds this class at build time and uses only its image.
+apiVersion: dataprepper.gabia.com/v1alpha1
+kind: DataPrepperClass
+metadata:
+  name: default
+spec:
+  image: opensearchproject/data-prepper:2.15.0

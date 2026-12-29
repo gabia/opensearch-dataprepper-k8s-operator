@@ -39,9 +39,8 @@ func SetupDataPrepperClusterWebhookWithManager(mgr ctrl.Manager) error {
 // +kubebuilder:webhook:path=/validate-dataprepper-gabia-com-v1alpha1-datapreppercluster,mutating=false,failurePolicy=fail,sideEffects=None,groups=dataprepper.gabia.com,resources=dataprepperclusters,verbs=create;update,versions=v1alpha1,name=vdatapreppercluster-v1alpha1.kb.io,admissionReviewVersions=v1
 
 // DataPrepperClusterCustomValidator validates DataPrepperCluster on create and update.
-// It enforces invariants the spec validators cannot express:
-// at least one of spec.image / spec.classRef is set, the referenced class exists,
-// and spec.autoscaling.maxReplicas can satisfy spec.replicas.
+// It checks that any referenced class exists and that spec.autoscaling.maxReplicas
+// can satisfy spec.replicas.
 type DataPrepperClusterCustomValidator struct {
 	Client client.Client
 }
@@ -59,9 +58,6 @@ func (v *DataPrepperClusterCustomValidator) ValidateDelete(_ context.Context, _ 
 }
 
 func (v *DataPrepperClusterCustomValidator) validate(ctx context.Context, c *dataprepperv1alpha1.DataPrepperCluster) error {
-	if c.Spec.Image == "" && c.Spec.ClassRef == "" {
-		return fmt.Errorf("spec.image or spec.classRef must be set")
-	}
 	if c.Spec.ClassRef != "" {
 		class := &dataprepperv1alpha1.DataPrepperClass{}
 		if err := v.Client.Get(ctx, types.NamespacedName{Name: c.Spec.ClassRef}, class); err != nil {

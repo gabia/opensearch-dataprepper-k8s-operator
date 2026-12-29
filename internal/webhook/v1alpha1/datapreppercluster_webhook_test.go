@@ -68,9 +68,9 @@ var _ = Describe("DataPrepperCluster Webhook", func() {
 			Expect(err).NotTo(HaveOccurred())
 		})
 
-		It("rejects when neither image nor classRef is set", func() {
+		It("admits a cluster without image or classRef", func() {
 			_, err := validator().ValidateCreate(ctx, cluster(dataprepperv1alpha1.DataPrepperClusterSpec{Replicas: 1}))
-			Expect(err).To(MatchError(ContainSubstring("spec.image or spec.classRef must be set")))
+			Expect(err).NotTo(HaveOccurred())
 		})
 
 		It("rejects when classRef does not exist", func() {

@@ -23,13 +23,15 @@ Adding a pipeline is `kubectl apply -f new-pipeline.yaml`. The operator merges a
 
 ### `DataPrepperCluster` spec at a glance
 
+`spec.image` overrides the image from `spec.classRef`. Omit both to use the [default image](./internal/controller/default-class.yaml) bundled with the operator. Upgrading the operator can change the image for these clusters. Set `spec.image` to pin a version.
+
 ```yaml
 apiVersion: dataprepper.gabia.com/v1alpha1
 kind: DataPrepperCluster
 metadata:
   name: my-prepper
 spec:
-  image: opensearchproject/data-prepper:2.15.0   # or use classRef
+  image: opensearchproject/data-prepper:2.15.0   # optional version pin
   replicas: 3                                    # multi-replica works out of the box
   resources: {}                                  # optional, overrides class default
 

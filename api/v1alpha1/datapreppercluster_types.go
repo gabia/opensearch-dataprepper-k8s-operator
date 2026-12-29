@@ -29,8 +29,8 @@ type DataPrepperClusterSpec struct {
 	// +optional
 	ClassRef string `json:"classRef,omitempty"`
 
-	// image is the DataPrepper container image name (e.g. opensearchproject/data-prepper:2.13.0).
-	// Required if classRef is not set; otherwise overrides the class image.
+	// image is the Data Prepper container image. It overrides the referenced class image.
+	// If both image and classRef are omitted, the operator uses its bundled default image.
 	// +optional
 	Image string `json:"image,omitempty"`
 
