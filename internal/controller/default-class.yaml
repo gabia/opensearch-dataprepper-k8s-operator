@@ -4,4 +4,4 @@ kind: DataPrepperClass
 metadata:
   name: default
 spec:
-  image: opensearchproject/data-prepper:2.15.0
+  image: opensearchproject/data-prepper:2.17.1
